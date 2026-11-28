@@ -3,17 +3,6 @@ local StarterGui = game:GetService("StarterGui")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local localPlayer = Players.LocalPlayer
 
-if not serverEvent then
-    pcall(function()
-        StarterGui:SetCore("SendNotification", {
-            Title = "NOTE",
-            Text = "Youre not on just a baseplate execute script!",
-            Duration = 5
-        })
-    end)
-    return false
-end
-
 local args = {"cmd", "-rs"}
 serverEvent:FireServer(unpack(args))
 
