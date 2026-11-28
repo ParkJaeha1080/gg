@@ -1,18 +1,14 @@
 local Players = game:GetService("Players")
 local StarterGui = game:GetService("StarterGui")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
 local localPlayer = Players.LocalPlayer
-local serverEvent = true
+
+-- 01_server가 없는 게임에서는 아무 알림도 띄우지 않고 종료
+local serverEvent = ReplicatedStorage:FindFirstChild("01_server")
 
 if not serverEvent then
-    pcall(function()
-        StarterGui:SetCore("SendNotification", {
-            Title = "NOTE",
-            Text = "Youre not on just a baseplate execute script!",
-            Duration = 5
-        })
-    end)
-    return true
+    return false
 end
 
 local args = {"cmd", "-rs"}
@@ -25,7 +21,7 @@ local connection
 connection = localPlayer.CharacterAdded:Connect(function(newCharacter)
     hasReset = true
     isChecked = true
-    
+
     pcall(function()
         StarterGui:SetCore("SendNotification", {
             Title = "NOTE",
@@ -43,6 +39,7 @@ end)
 task.delay(1, function()
     if not hasReset then
         isChecked = true
+
         pcall(function()
             StarterGui:SetCore("SendNotification", {
                 Title = "NOTE",
@@ -50,23 +47,21 @@ task.delay(1, function()
                 Duration = 5
             })
         end)
-        
+
         task.wait(0.1)
-        
+
         pcall(function()
             StarterGui:SetCore("SendNotification", {
                 Title = "NOTE",
                 Text = "Join game group to use script! group link copied!",
                 Duration = 5
             })
-        
-        
+
             task.wait(1)
-        
+
             setclipboard("https://www.roblox.com/communities/34901800/The-Local-Maze")
-        
         end)
-        
+
         if connection then
             connection:Disconnect()
             connection = nil
