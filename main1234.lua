@@ -3,8 +3,6 @@ local StarterGui = game:GetService("StarterGui")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local localPlayer = Players.LocalPlayer
 
-local serverEvent = ReplicatedStorage:WaitForChild("01_server", 1)
-
 if not serverEvent then
     pcall(function()
         StarterGui:SetCore("SendNotification", {
